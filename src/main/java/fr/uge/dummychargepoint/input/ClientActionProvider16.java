@@ -36,13 +36,13 @@ public class ClientActionProvider16 implements ManualActionProvider {
     var actions = new ArrayList<ManualAction>();
 
     if (BOOT_NOTIFICATION_STATES.contains(context.state())) {
-      actions.add(new ManualAction("Send BootNotification", this::buildBootNotification));
+      actions.add(ManualAction.noParam("Send BootNotification", this::buildBootNotification));
       return actions;
     }
 
     if (context.state() == ChargePointState.REGISTERED) {
       for (var status : FirmwareStatus.values()) {
-        actions.add(new ManualAction(
+        actions.add(ManualAction.noParam(
           "Send FirmwareStatusNotification (" + status + ")",
           () -> new FirmwareStatusNotificationRequest(status)));
       }
