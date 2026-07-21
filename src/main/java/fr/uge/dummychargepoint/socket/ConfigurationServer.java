@@ -1,5 +1,7 @@
 package fr.uge.dummychargepoint.socket;
 
+import fr.uge.dummychargepoint.ocpp.ocpp16.BootNotificationRequest;
+import fr.uge.dummychargepoint.utils.JsonParser;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
@@ -55,6 +57,7 @@ public class ConfigurationServer extends WebSocketServer {
     Objects.requireNonNull(message);
     synchronized (lock) {
       LOGGER.info("Received message from {}: {}", webSocket.getRemoteSocketAddress(), message);
+      System.out.println(JsonParser.stringToObject(BootNotificationRequest.class, message));
     }
   }
 

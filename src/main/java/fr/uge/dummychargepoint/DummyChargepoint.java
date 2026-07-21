@@ -3,12 +3,15 @@ package fr.uge.dummychargepoint;
 import fr.uge.dummychargepoint.exception.IllegalTypeException;
 import fr.uge.dummychargepoint.input.Terminal;
 import fr.uge.dummychargepoint.input.Type;
+import fr.uge.dummychargepoint.ocpp.ocpp16.BootNotificationRequest;
 import fr.uge.dummychargepoint.socket.ConfigurationClient;
 import fr.uge.dummychargepoint.socket.ConfigurationServer;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Map;
+
+import fr.uge.dummychargepoint.utils.JsonParser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,6 +48,10 @@ public class DummyChargepoint {
     var remotePort = Integer.parseInt(args[2]);
     var application = new ConfigurationClient(new URI("ws://" + remoteHost + ":" + remotePort), Map.of());
     application.connectBlocking();
+    var request = new BootNotificationRequest("Vendor", "Model", null, null, "1.0");
+    var json = JsonParser.objectToJsonString(request);
+
+    application.sendMessage(json);
     Terminal terminal = new Terminal(application);
     terminal.run();
   }
