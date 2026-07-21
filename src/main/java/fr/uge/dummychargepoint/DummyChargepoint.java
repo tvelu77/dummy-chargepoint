@@ -1,6 +1,7 @@
 package fr.uge.dummychargepoint;
 
 import fr.uge.dummychargepoint.exception.IllegalTypeException;
+import fr.uge.dummychargepoint.input.Terminal;
 import fr.uge.dummychargepoint.input.Type;
 import fr.uge.dummychargepoint.socket.ConfigurationClient;
 import fr.uge.dummychargepoint.socket.ConfigurationServer;
@@ -44,6 +45,8 @@ public class DummyChargepoint {
     var remotePort = Integer.parseInt(args[2]);
     var application = new ConfigurationClient(new URI("ws://" + remoteHost + ":" + remotePort), Map.of());
     application.connectBlocking();
+    Terminal terminal = new Terminal(application);
+    terminal.run();
   }
 
   private static void handleServer(String[] args) {

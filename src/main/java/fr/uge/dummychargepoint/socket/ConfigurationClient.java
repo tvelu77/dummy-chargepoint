@@ -8,7 +8,7 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ConfigurationClient extends WebSocketClient {
+public class ConfigurationClient extends WebSocketClient implements MessageSender {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(ConfigurationClient.class);
 
@@ -19,7 +19,6 @@ public class ConfigurationClient extends WebSocketClient {
   @Override
   public void onOpen(ServerHandshake serverHandshake) {
     LOGGER.info("Connected to server: {}", getURI());
-    sendMessage("Hello world :)");
   }
 
   @Override
@@ -37,6 +36,7 @@ public class ConfigurationClient extends WebSocketClient {
     LOGGER.error("WebSocket error", exception);
   }
 
+  @Override
   public void sendMessage(String message) {
     if (this.isOpen()) {
       send(message);
